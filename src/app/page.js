@@ -67,7 +67,7 @@ export default function CatalogPage() {
         {/* Pastel Hero Banner with Studio Highlights */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-petal-blush via-ivory to-babyblue-soft border border-petal-border p-8 md:p-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 animate-fade-up">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFDF9] text-xs font-medium text-petal border border-petal-border shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-sage" />
                 Fresh Hand-Tied Blooms • Scheduled Delivery
@@ -84,13 +84,13 @@ export default function CatalogPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
                   href="#catalog"
-                  className="px-6 py-3 rounded-full bg-petal text-white text-sm font-medium shadow-sm hover:bg-petal-dark transition"
+                  className="px-6 py-3 rounded-full bg-petal text-white text-sm font-medium shadow-sm hover:bg-petal-dark hover:-translate-y-0.5 transition"
                 >
                   Explore Signature Blooms
                 </a>
                 <a
                   href="#how-it-works"
-                  className="px-6 py-3 rounded-full bg-[#FFFDF9] text-cocoa text-sm font-medium border border-blush-border hover:border-petal transition"
+                  className="px-6 py-3 rounded-full bg-[#FFFDF9] text-cocoa text-sm font-medium border border-blush-border hover:border-petal hover:-translate-y-0.5 transition"
                 >
                   How Booking Works
                 </a>
@@ -98,7 +98,10 @@ export default function CatalogPage() {
             </div>
 
             {/* Right-Side Studio Promise Card */}
-            <div className="lg:col-span-5 bg-[#FFFDF9]/95 rounded-3xl border border-petal-border p-6 space-y-4 shadow-sm">
+            <div
+              style={{ animationDelay: '120ms' }}
+              className="lg:col-span-5 bg-[#FFFDF9]/95 rounded-3xl border border-petal-border p-6 space-y-4 shadow-sm animate-fade-up bouquet-card-hover"
+            >
               <p className="text-xs font-semibold uppercase tracking-wider text-petal">
                 Petal &amp; Dew Studio Promise
               </p>
@@ -146,7 +149,7 @@ export default function CatalogPage() {
                   placeholder="Search bouquets..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-full bg-ivory border border-blush-border text-sm focus:outline-none focus:border-petal"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-full bg-ivory border border-blush-border text-sm focus:outline-none focus:border-petal transition"
                 />
               </div>
 
@@ -170,8 +173,8 @@ export default function CatalogPage() {
               onClick={() => setSelectedCategory('all')}
               className={`px-4 py-2 rounded-full text-xs font-medium transition ${
                 selectedCategory === 'all'
-                  ? 'bg-petal text-white'
-                  : 'bg-ivory text-taupe border border-blush-border hover:border-petal'
+                  ? 'bg-petal text-white shadow-xs'
+                  : 'bg-ivory text-taupe border border-blush-border hover:border-petal hover:-translate-y-0.5'
               }`}
             >
               All Blooms
@@ -182,8 +185,8 @@ export default function CatalogPage() {
                 onClick={() => setSelectedCategory(cat.category_id)}
                 className={`px-4 py-2 rounded-full text-xs font-medium transition ${
                   selectedCategory === cat.category_id
-                    ? 'bg-petal text-white'
-                    : 'bg-ivory text-taupe border border-blush-border hover:border-petal'
+                    ? 'bg-petal text-white shadow-xs'
+                    : 'bg-ivory text-taupe border border-blush-border hover:border-petal hover:-translate-y-0.5'
                 }`}
               >
                 {cat.category_name}
@@ -202,10 +205,11 @@ export default function CatalogPage() {
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-              {filtered.map((product) => (
+              {filtered.map((product, index) => (
                 <div
                   key={product.product_id}
-                  className="group bg-ivory rounded-3xl border border-petal-border overflow-hidden flex flex-col hover:shadow-md transition"
+                  style={{ animationDelay: `${Math.min(index * 70, 350)}ms` }}
+                  className="group bg-ivory rounded-3xl border border-petal-border overflow-hidden flex flex-col bouquet-card-hover animate-fade-up"
                 >
                   <div
                     onClick={() => setSelectedBouquet(product)}
@@ -291,7 +295,7 @@ export default function CatalogPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#FFFDF9] rounded-2xl border border-blush-border p-5 flex items-start gap-4">
+            <div className="bg-[#FFFDF9] rounded-2xl border border-blush-border p-5 flex items-start gap-4 bouquet-card-hover">
               <div className="w-10 h-10 rounded-full bg-petal-blush text-petal flex items-center justify-center shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
@@ -305,7 +309,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            <div className="bg-[#FFFDF9] rounded-2xl border border-blush-border p-5 flex items-start gap-4">
+            <div className="bg-[#FFFDF9] rounded-2xl border border-blush-border p-5 flex items-start gap-4 bouquet-card-hover">
               <div className="w-10 h-10 rounded-full bg-babyblue-soft text-babyblue-text flex items-center justify-center shrink-0">
                 <CalendarHeart className="w-5 h-5" />
               </div>
@@ -319,7 +323,7 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            <div className="bg-[#FFFDF9] rounded-2xl border border-blush-border p-5 flex items-start gap-4">
+            <div className="bg-[#FFFDF9] rounded-2xl border border-blush-border p-5 flex items-start gap-4 bouquet-card-hover">
               <div className="w-10 h-10 rounded-full bg-sage-soft text-sage flex items-center justify-center shrink-0">
                 <Truck className="w-5 h-5" />
               </div>
@@ -390,7 +394,7 @@ export default function CatalogPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FFFDF9] rounded-3xl border border-petal-border max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2"
+            className="bg-[#FFFDF9] rounded-3xl border border-petal-border max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 animate-modal-pop"
           >
             <div className="h-72 md:h-full bg-[#F7F1EE]">
               <img
